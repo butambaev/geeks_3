@@ -16,7 +16,16 @@ def main(page: ft.Page):
         name = name_input.value.strip()
 
         if name:
-            greeting_text.value = f'Hello {name}'
+            greeting_text.spans = [
+                ft.TextSpan("Hello "),
+                ft.TextSpan(
+                    name,
+                    ft.TextStyle(
+                        color=ft.Colors.BLUE
+                    )
+                )
+            ]
+            greeting_text.value = None
             greeting_text.color = None
         else:
             greeting_text.value = 'Введите корректное имя'
